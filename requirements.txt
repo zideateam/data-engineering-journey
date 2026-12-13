@@ -1,0 +1,3 @@
+# Module 6 Level 2 dependencies
+python-dotenv==1.0.1
+PyYAML==6.0.2

@@ -1,0 +1,5 @@
+# Level 2b reporting defaults
+source: module-06/data/sales_week3.csv
+top: 5
+by: revenue
+group: item
