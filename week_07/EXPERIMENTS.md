@@ -35,6 +35,26 @@ be **BDT 678,814.25**, instead of the real total BDT 742,843.50. The monthly
 table should still include the full total because it does not depend on the
 manager label.
 
+**Real output:**
+
+```text
+   manager  revenue_bdt
+      Arif    348056.75
+    Nabila    138965.50
+     Tamim     80804.25
+    Farhan     60316.00
+      Rima     50671.75
+Monthly total: BDT 742,843.50
+Manager total without No manager: BDT 678,814.25
+Missing revenue: BDT 64,029.25
+Rows with missing manager: 114
+```
+
+**Why:** The manager total was not the same because `groupby` drops rows whose
+manager is missing by default. The 114 orders without a city-manager match
+were excluded from the manager table, so exactly BDT 64,029.25 disappeared;
+the monthly total stayed complete because it does not use the manager column.
+
 ## Experiment 3: The wrong clock
 
 **My guess:** I will build the monthly table using UTC instead of Dhaka time.
