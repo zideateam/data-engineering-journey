@@ -62,3 +62,21 @@ The total revenue should remain **BDT 742,843.50**, but the monthly buckets
 should change for orders close to midnight. For example, `ORD311791` should
 move from **May 2026 in UTC** (`2026-05-31 23:20`) to **June 2026 in Dhaka**
 (`2026-06-01 05:20`).
+
+**Real output:**
+
+```text
+UTC total: BDT 742,843.50
+Dhaka total: BDT 742,843.50
+Orders moving month: 13
+Example order: ORD311791
+UTC time: 2026-05-31 23:20:00+00:00
+Dhaka time: 2026-06-01 05:20:00+06:00
+UTC month: 2026-05
+Dhaka month: 2026-06
+```
+
+**Why:** The result matched my guess because changing a timezone changes the
+month bucket but never changes the order amount, so both totals stayed at BDT
+742,843.50. Thirteen orders were close enough to UTC month-end to move into
+the next Dhaka month; `ORD311791` is one example that moves from May to June.
