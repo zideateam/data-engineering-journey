@@ -1,7 +1,7 @@
 # Step 2 Experiments - Guesses Before Running
 
-These are my predictions. I will add the real output and explanation after
-committing this file and running each experiment.
+The guesses were committed before the experiments, as required. The real
+outputs and explanations are added after each experiment is run.
 
 ## Experiment 1: The same city twice
 
@@ -9,6 +9,23 @@ committing this file and running each experiment.
 report has 1,123 rows, and 511 of those orders belong to Dhaka, so the merge
 should produce exactly **1,634 rows**. The total revenue should increase by
 Dhaka's revenue, BDT 348,056.75, from BDT 742,843.50 to **BDT 1,090,900.25**.
+
+**Real output:**
+
+```text
+Baseline rows: 1123
+Experiment rows: 1634
+Rows added: 511
+Baseline revenue: BDT 742,843.50
+Experiment revenue: BDT 1,090,900.25
+Revenue added: BDT 348,056.75
+```
+
+**Why:** The result matched my guess because a duplicated Dhaka manager row
+creates two matches for every one of the 511 Dhaka orders during the left
+merge. Therefore, those Dhaka amounts are counted twice, adding exactly the
+original Dhaka revenue to both the row count and total revenue. I restored the
+original `cities.csv` after the experiment.
 
 ## Experiment 2: Forget one line
 
