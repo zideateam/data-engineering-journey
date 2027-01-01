@@ -78,3 +78,21 @@ find a price element; I expect an **AttributeError** when it calls
 is not a good way to fail because the error is technical and unclear; a safer
 parser should raise a clear validation message when the expected price field
 is missing.
+
+### Real output
+
+```text
+price_color replacements: 20
+parser error type: AttributeError
+parser error: 'NoneType' object has no attribute 'get_text'
+original page restored: True
+```
+
+### Why
+
+The result matched my guess: after the class name changed, the selector
+`.price_color` returned `None`, and calling `get_text()` caused an
+`AttributeError`. This is not a good failure mode because it exposes an
+implementation detail instead of explaining that the website structure has
+changed; a production parser should detect the missing selector and raise a
+clear message.
