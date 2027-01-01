@@ -35,3 +35,14 @@ the API rejected the malformed date before searching. The 9.5 magnitude query
 was valid and returned 200 with zero events, so retrying either request would
 not change the outcome; one has a permanent input error and the other is a
 valid empty answer.
+
+## Experiment 2: run quakes.py twice
+
+### My guess
+
+I expect the total number of rows to stay at **179**, not double to 358. The
+collector writes each UTC day to the same path, such as
+`data/quakes/year=2026/month=01/day=05/quakes.parquet`, so the second run should
+overwrite each existing daily file. The line that decides this behavior is
+`daily.to_parquet(folder / "quakes.parquet", index=False)`; it writes a fresh
+file rather than appending rows.
