@@ -16,3 +16,22 @@ For the second request, using January 2026 with `minmagnitude=9.5` is a valid
 question, but I expect no earthquakes to match. I expect HTTP **200 OK** with
 an empty result, not an error. The code should not retry an empty but valid
 answer; it should treat zero matching events as a legitimate result.
+
+### Real output
+
+```text
+invalid-month status: 400
+invalid-month body: Error 400: Bad Request
+Bad starttime value "2026-13-01". Valid values are ISO-8601 timestamps.
+
+high-magnitude status: 200
+high-magnitude events: 0
+```
+
+### Why
+
+The result matched my guess: the invalid month produced a 400 response because
+the API rejected the malformed date before searching. The 9.5 magnitude query
+was valid and returned 200 with zero events, so retrying either request would
+not change the outcome; one has a permanent input error and the other is a
+valid empty answer.
