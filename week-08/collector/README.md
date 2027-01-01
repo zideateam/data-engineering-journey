@@ -67,3 +67,34 @@ silently converted to the local timezone.
 - books.py: category pagination, HTML parsing, and book Parquet writer
 - queries.sql: the three required DuckDB questions
 - data/: generated Parquet files
+
+## Step 3 decision: incomplete API collection
+
+I chose to save an incomplete collection in `data/quakes_incomplete/` and write
+a warning when the API count and saved count do not match. This keeps the
+partial data available for a person to inspect while preventing it from being
+confused with the complete `data/quakes/` dataset. This choice would be bad if
+the review queue were never monitored, because incomplete data could remain
+unused and the business report would still need a separate completion check.
+
+The deliberate test skips the final API page:
+
+```bash
+python quakes.py --skip-last-page
+```
+
+Test output:
+
+```text
+expected: 179
+saved:    150
+WARNING: incomplete collection; saved data was written to data/quakes_incomplete for human review
+```
+
+## AI note
+
+I asked AI to explain the assignment requirements, help reason about API
+pagination, and check the Parquet row counts. I changed the implementation so
+an incomplete collection goes to a separate review folder instead of being
+treated as a complete dataset. I still want more practice designing retry and
+monitoring policies for a real overnight pipeline.
