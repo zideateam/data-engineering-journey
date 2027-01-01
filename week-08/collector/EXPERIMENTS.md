@@ -66,3 +66,15 @@ The result matched my guess because each daily output uses the same Parquet
 filename and pandas writes a new file there on the second run. The second run
 therefore replaces the 31 daily files instead of appending another 179 rows,
 so DuckDB still counts exactly 179 rows.
+
+## Experiment 3: the website changes
+
+### My guess
+
+I will save page 1 as `page.html` and replace every `price_color` class with
+`price_new`. The parser currently searches for `.price_color`, so it will not
+find a price element; I expect an **AttributeError** when it calls
+`get_text()` on `None`, rather than empty prices or a smaller book list. This
+is not a good way to fail because the error is technical and unclear; a safer
+parser should raise a clear validation message when the expected price field
+is missing.
