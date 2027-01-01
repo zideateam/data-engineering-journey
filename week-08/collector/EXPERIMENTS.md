@@ -46,3 +46,23 @@ collector writes each UTC day to the same path, such as
 overwrite each existing daily file. The line that decides this behavior is
 `daily.to_parquet(folder / "quakes.parquet", index=False)`; it writes a fresh
 file rather than appending rows.
+
+### Real output
+
+```text
+First run:
+expected: 179
+saved:    179
+Second run:
+expected: 179
+saved:    179
+Parquet files after second run: 31
+Rows after second run: 179
+```
+
+### Why
+
+The result matched my guess because each daily output uses the same Parquet
+filename and pandas writes a new file there on the second run. The second run
+therefore replaces the 31 daily files instead of appending another 179 rows,
+so DuckDB still counts exactly 179 rows.
